@@ -3,7 +3,7 @@ import { HelpOverlay } from '@/modules/HelpOverlay.js';
 
 // requestAnimationFrame をモック
 global.requestAnimationFrame = vi.fn((cb) => {
-  cb();
+  cb(0);
   return 1;
 });
 

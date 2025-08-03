@@ -5,10 +5,12 @@ import type { Selectors } from './index.js';
 export const GOOGLE_SELECTORS: Selectors = {
   // 検索結果のメインコンテナ（複数の候補セレクタ）
   searchResults: [
-    '.g:not(.kp-wholepage):not(.kp-header)',  // 通常の検索結果
-    '.tF2opi',                                 // 新しいレイアウト
-    '.yuRUbf',                                 // 別のレイアウト
-    '[data-sokoban-container] .g',             // コンテナ内の検索結果
+    '.MjjYud',                                     // 検索結果全体のコンテナ（最新）
+    '.wHYlTd.Ww4FFb',                             // 検索結果の別パターン
+    '.g:not(.kp-wholepage):not(.kp-header)',      // 通常の検索結果（旧）
+    '[data-async-context] .g',                     // 非同期コンテキスト内の検索結果
+    '.tF2opi',                                     // 新しいレイアウト
+    '[data-sokoban-container] .g',                 // コンテナ内の検索結果
   ],
 
   // 検索結果のタイトル要素

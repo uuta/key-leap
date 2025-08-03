@@ -70,9 +70,9 @@ export class NavigationController {
     // 循環ナビゲーション：最初の要素から最後の要素へ
     if (prevIndex < 0) {
       this.moveTo(this.state.totalResults - 1);
-    } else {
-      this.moveTo(prevIndex);
+      return;
     }
+    this.moveTo(prevIndex);
   }
 
   /**
@@ -226,10 +226,12 @@ export class ResultHighlighter {
   private static readonly HIGHLIGHT_CLASS = 'gss-highlighted';
   private static readonly HIGHLIGHT_STYLE = `
     .${ResultHighlighter.HIGHLIGHT_CLASS} {
-      background-color: rgba(66, 133, 244, 0.1) !important;
-      border: 2px solid #4285f4 !important;
-      border-radius: 8px !important;
-      box-shadow: 0 2px 8px rgba(66, 133, 244, 0.3) !important;
+      background-color: rgba(37, 219, 182, 0.08) !important;
+      border-left: 4px solid #25dbb6 !important;
+      padding-left: 16px !important;
+      margin-left: -20px !important;
+      border-radius: 4px !important;
+      box-shadow: 0 1px 6px rgba(66, 133, 244, 0.2) !important;
       transition: all 0.2s ease !important;
     }
   `;
@@ -288,4 +290,3 @@ export class ResultHighlighter {
     }
   }
 }
-
