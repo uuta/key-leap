@@ -5,6 +5,7 @@ import { PaginationController } from './modules/PaginationController.js';
 import { HelpOverlay } from './modules/HelpOverlay.js';
 import type { ShortcutAction } from './types/index.js';
 
+const INIT_TIME = 100;
 /**
  * Google検索ショートカット拡張機能のメインクラス
  */
@@ -41,8 +42,8 @@ class GoogleSearchShortcuts {
 
       const initTime = performance.now() - this.initStartTime;
 
-      // 100ms以内の初期化完了を確認
-      if (initTime > 100) {
+      // 初期化完了を確認
+      if (initTime > INIT_TIME) {
         console.warn(
           `Initialization took ${initTime.toFixed(2)}ms, which exceeds the 100ms target`
         );
@@ -194,10 +195,9 @@ class GoogleSearchShortcuts {
    * 初期化エラーを処理
    */
   private handleInitializationError(error: unknown): void {
-    // エラーが発生してもページの操作を妨げないよう、
-    // 最小限のクリーンアップを行って静かに失敗
     try {
       this.destroy();
+      console.error('Google Search Shortcuts: Initialization failed, resources cleaned up', error);
     } catch (cleanupError) {
       console.error('Error during cleanup after initialization failure:', cleanupError);
     }
@@ -215,6 +215,35 @@ class GoogleSearchShortcuts {
       isKeyboardEnabled: this.keyboardHandler.getEnabled(),
       isDOMObserving: this.domObserver.isObserving(),
     };
+  }
+
+  /**
+   * 拡張機能を一時的に無効化（タブ切り替え時など）
+   */
+  disable(): void {
+    if (!this.isInitialized) return;
+
+    this.keyboardHandler.disable();
+    this.navigationController.disable();
+    this.domObserver.pause();
+
+    console.debug('Google Search Shortcuts: Temporarily disabled');
+  }
+
+  /**
+   * 拡張機能を再度有効化
+   */
+  enable(): void {
+    if (!this.isInitialized) return;
+
+    this.keyboardHandler.enable();
+    this.navigationController.enable();
+    this.domObserver.resume();
+
+    // 検索結果を再取得して最新の状態に更新
+    this.navigationController.refreshSearchResults();
+
+    console.debug('Google Search Shortcuts: Re-enabled');
   }
 
   /**
@@ -262,10 +291,30 @@ async function main(): Promise<void> {
   // 初期化
   await shortcuts.init();
 
-  // ページ離脱時のクリーンアップ
-  window.addEventListener('beforeunload', () => {
-    shortcuts.destroy();
+  // ページ表示時の処理（キャッシュから復帰時も含む）
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && !shortcuts.getStatus().isInitialized) {
+      // ページがキャッシュから復元された場合、再初期化
+      shortcuts.init();
+    }
   });
+
+  // ページ非表示時の処理（軽量な無効化のみ）
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      // タブが非表示になった時は一時的に無効化
+      shortcuts.disable();
+    } else {
+      // タブが表示された時は再度有効化
+      shortcuts.enable();
+    }
+  });
+
+  // 完全なアンロード時のみクリーンアップ（オプション）
+  // 注意: これを有効にすると、戻るボタンで問題が発生する可能性があります
+  // window.addEventListener('beforeunload', () => {
+  //   shortcuts.destroy();
+  // });
 
   // エラーハンドリング
   window.addEventListener('error', (event) => {
@@ -281,4 +330,3 @@ async function main(): Promise<void> {
 main().catch((error) => {
   console.error('Google Search Shortcuts: Failed to start', error);
 });
-

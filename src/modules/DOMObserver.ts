@@ -75,6 +75,31 @@ export class DOMObserver {
   }
 
   /**
+   * 一時的に監視を停止（タブ切り替え時など）
+   */
+  pause(): void {
+    if (this.observer && this.searchContainer) {
+      this.observer.disconnect();
+      console.debug('DOM observer paused');
+    }
+  }
+
+  /**
+   * 監視を再開
+   */
+  resume(): void {
+    if (this.observer && this.searchContainer) {
+      this.observer.observe(this.searchContainer, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeOldValue: true,
+      });
+      console.debug('DOM observer resumed');
+    }
+  }
+
+  /**
    * DOM変更を処理
    */
   private handleMutations(mutations: MutationRecord[]): void {
