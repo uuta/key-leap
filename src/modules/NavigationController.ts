@@ -226,13 +226,24 @@ export class ResultHighlighter {
   private static readonly HIGHLIGHT_CLASS = 'gss-highlighted';
   private static readonly HIGHLIGHT_STYLE = `
     .${ResultHighlighter.HIGHLIGHT_CLASS} {
-      background-color: rgba(37, 219, 182, 0.08) !important;
+      position: relative !important;
       border-left: 4px solid #25dbb6 !important;
       padding-left: 16px !important;
       margin-left: -20px !important;
       border-radius: 4px !important;
-      box-shadow: 0 1px 6px rgba(66, 133, 244, 0.2) !important;
-      transition: all 0.2s ease !important;
+    }
+    
+    .${ResultHighlighter.HIGHLIGHT_CLASS}::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      background-color: rgba(37, 219, 182, 0.1) !important;
+      border-radius: 4px !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
     }
   `;
 
