@@ -1,4 +1,8 @@
-import { extractSearchResults, getSearchResultByIndex, getSearchResultLink } from '@/utils/searchResults.js';
+import {
+  extractSearchResults,
+  getSearchResultByIndex,
+  getSearchResultLink,
+} from '@/utils/searchResults.js';
 import { scrollElementIntoView } from '@/utils/selectors.js';
 import type { SearchResult, ExtensionState, NavigationDirection } from '@/types/index.js';
 
@@ -9,7 +13,7 @@ export class NavigationController {
   private state: ExtensionState = {
     currentIndex: -1,
     totalResults: 0,
-    isHelpVisible: false, 
+    isHelpVisible: false,
     isEnabled: true,
   };
 
@@ -26,12 +30,12 @@ export class NavigationController {
   refreshSearchResults(): void {
     this.searchResults = extractSearchResults();
     this.state.totalResults = this.searchResults.length;
-    
+
     // 現在のインデックスが範囲外になった場合は調整
     if (this.state.currentIndex >= this.state.totalResults) {
       this.state.currentIndex = this.state.totalResults - 1;
     }
-    
+
     console.debug(`Refreshed search results: ${this.state.totalResults} found`);
   }
 
@@ -44,13 +48,13 @@ export class NavigationController {
     }
 
     const nextIndex = this.state.currentIndex + 1;
-    
+
     // 循環ナビゲーション：最後の要素から最初の要素へ
     if (nextIndex >= this.state.totalResults) {
       this.moveTo(0);
-    } else {
-      this.moveTo(nextIndex);
+      return;
     }
+    this.moveTo(nextIndex);
   }
 
   /**
@@ -62,7 +66,7 @@ export class NavigationController {
     }
 
     const prevIndex = this.state.currentIndex - 1;
-    
+
     // 循環ナビゲーション：最初の要素から最後の要素へ
     if (prevIndex < 0) {
       this.moveTo(this.state.totalResults - 1);
@@ -277,10 +281,11 @@ export class ResultHighlighter {
    */
   destroy(): void {
     this.clearHighlight();
-    
+
     if (this.styleElement) {
       this.styleElement.remove();
       this.styleElement = null;
     }
   }
 }
+

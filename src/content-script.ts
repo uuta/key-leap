@@ -15,7 +15,7 @@ class GoogleSearchShortcuts {
   private paginationController = new PaginationController();
   private helpOverlay = new HelpOverlay();
   private domObserver = new DOMObserver();
-  
+
   private isInitialized = false;
   private initStartTime = 0;
 
@@ -24,29 +24,29 @@ class GoogleSearchShortcuts {
    */
   async init(): Promise<void> {
     this.initStartTime = performance.now();
-    
+
     try {
       console.debug('Google Search Shortcuts: Initializing...');
-      
+
       // DOM が準備完了まで待機
       await this.waitForDOM();
-      
+
       // 各モジュールを初期化
       this.initializeModules();
-      
+
       // DOM変更の監視を開始
       this.startDOMObservation();
-      
+
       this.isInitialized = true;
-      
+
       const initTime = performance.now() - this.initStartTime;
-      console.debug(`Google Search Shortcuts: Initialized in ${initTime.toFixed(2)}ms`);
-      
+
       // 100ms以内の初期化完了を確認
       if (initTime > 100) {
-        console.warn(`Initialization took ${initTime.toFixed(2)}ms, which exceeds the 100ms target`);
+        console.warn(
+          `Initialization took ${initTime.toFixed(2)}ms, which exceeds the 100ms target`
+        );
       }
-      
     } catch (error) {
       console.error('Google Search Shortcuts: Initialization failed', error);
       this.handleInitializationError(error);
@@ -118,7 +118,7 @@ class GoogleSearchShortcuts {
         case 'moveNext':
           this.navigationController.moveToNext();
           break;
-        
+
         case 'movePrevious':
           this.navigationController.moveToPrevious();
           break;
@@ -154,10 +154,11 @@ class GoogleSearchShortcuts {
     if (this.helpOverlay.getIsVisible()) {
       this.helpOverlay.hide();
       this.keyboardHandler.enable();
-    } else {
-      this.helpOverlay.show();
-      this.keyboardHandler.disable(); // ヘルプ表示中は他のショートカットを無効化
+      return;
     }
+    // ヘルプ表示中は他のショートカットを無効化
+    this.helpOverlay.show();
+    this.keyboardHandler.disable();
   }
 
   /**
@@ -166,10 +167,9 @@ class GoogleSearchShortcuts {
   private handleDOMChange(): void {
     try {
       console.debug('DOM change detected, refreshing search results');
-      
+
       // 検索結果を再取得
       this.navigationController.refreshSearchResults();
-      
     } catch (error) {
       console.error('Error handling DOM change:', error);
     }
@@ -180,14 +180,11 @@ class GoogleSearchShortcuts {
    */
   private handlePageTransition(): void {
     try {
-      console.debug('Page transition completed, reinitializing');
-      
       // 検索結果を再取得
       this.navigationController.refreshSearchResults();
-      
+
       // 最初の検索結果にフォーカス
       this.navigationController.moveToFirst();
-      
     } catch (error) {
       console.error('Error handling page transition:', error);
     }
@@ -231,9 +228,9 @@ class GoogleSearchShortcuts {
       this.helpOverlay.destroy();
       this.resultHighlighter.destroy();
       this.domObserver.destroy();
-      
+
       this.isInitialized = false;
-      
+
       console.debug('Google Search Shortcuts: Destroyed');
     } catch (error) {
       console.error('Error during destruction:', error);
@@ -246,15 +243,17 @@ class GoogleSearchShortcuts {
  */
 async function main(): Promise<void> {
   // Google検索結果ページかチェック
-  if (!window.location.hostname.includes('google.com') || 
-      !window.location.pathname.includes('/search')) {
+  if (
+    !window.location.hostname.includes('google.com') ||
+    !window.location.pathname.includes('/search')
+  ) {
     console.debug('Google Search Shortcuts: Not a Google search page, skipping initialization');
     return;
   }
 
   // グローバルインスタンスを作成
   const shortcuts = new GoogleSearchShortcuts();
-  
+
   // デバッグ用にwindowオブジェクトに追加（開発環境のみ）
   if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'development') {
     (window as any).__googleSearchShortcuts = shortcuts;
@@ -282,3 +281,4 @@ async function main(): Promise<void> {
 main().catch((error) => {
   console.error('Google Search Shortcuts: Failed to start', error);
 });
+
