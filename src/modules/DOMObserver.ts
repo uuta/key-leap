@@ -20,7 +20,7 @@ export class DOMObserver {
 
     // 検索結果コンテナを取得
     this.searchContainer = findGoogleElement('searchContainer');
-    
+
     if (!this.searchContainer) {
       console.warn('Search container not found, cannot observe DOM changes');
       return;
@@ -103,18 +103,11 @@ export class DOMObserver {
    * DOM変更を処理
    */
   private handleMutations(mutations: MutationRecord[]): void {
-    let shouldNotify = false;
-
     for (const mutation of mutations) {
       if (this.isRelevantMutation(mutation)) {
-        shouldNotify = true;
-        break;
+        this.debounceNotify();
+        return;
       }
-    }
-
-    if (shouldNotify) {
-      // デバウンス処理：短時間に連続した変更をまとめる
-      this.debounceNotify();
     }
   }
 
@@ -126,10 +119,12 @@ export class DOMObserver {
     if (mutation.type === 'childList') {
       const addedNodes = Array.from(mutation.addedNodes);
       const removedNodes = Array.from(mutation.removedNodes);
-      
+
       // 検索結果要素の追加・削除をチェック
-      return addedNodes.some(node => this.isSearchResultRelated(node)) ||
-             removedNodes.some(node => this.isSearchResultRelated(node));
+      return (
+        addedNodes.some((node) => this.isSearchResultRelated(node)) ||
+        removedNodes.some((node) => this.isSearchResultRelated(node))
+      );
     }
 
     // 属性変更（表示・非表示の切り替えなど）
@@ -150,13 +145,13 @@ export class DOMObserver {
     }
 
     const element = node as Element;
-    
+
     // 検索結果要素のクラス名をチェック
     const searchResultClasses = ['g', 'tF2opi', 'yuRUbf', 'kCrYT'];
-    
-    return searchResultClasses.some(className => 
-      element.classList.contains(className) ||
-      element.querySelector(`.${className}`) !== null
+
+    return searchResultClasses.some(
+      (className) =>
+        element.classList.contains(className) || element.querySelector(`.${className}`) !== null
     );
   }
 
@@ -181,8 +176,8 @@ export class DOMObserver {
    */
   private notifyCallbacks(): void {
     console.debug('DOM change detected, notifying callbacks');
-    
-    this.callbacks.forEach(callback => {
+
+    this.callbacks.forEach((callback) => {
       try {
         callback();
       } catch (error) {
@@ -204,10 +199,11 @@ export class DOMObserver {
   destroy(): void {
     this.disconnect();
     this.clearCallbacks();
-    
+
     if (this.debounceTimer !== null) {
       clearTimeout(this.debounceTimer);
       this.debounceTimer = null;
     }
   }
 }
+
