@@ -3,7 +3,7 @@
  */
 export const GOOGLE_SELECTORS = {
   // 検索結果
-  searchResults: '.tF2Cxc:has(a[jsname="UWckNb"])',
+  searchResults: '.Ww4FFb:has(a[jsname="UWckNb"])',
   searchResultsAlternative: '.g:has(a[jsname="UWckNb"])',
   searchResultLink: 'a[jsname="UWckNb"]',
 
