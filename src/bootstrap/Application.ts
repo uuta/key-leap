@@ -157,6 +157,21 @@ export class Application {
       }
     );
 
+    // ページネーション
+    this.shortcutManager.register(
+      { key: 'h', action: 'prev-page', description: 'Previous page' },
+      () => {
+        this.navigateToPreviousPage();
+      }
+    );
+
+    this.shortcutManager.register(
+      { key: 'l', action: 'next-page', description: 'Next page' },
+      () => {
+        this.navigateToNextPage();
+      }
+    );
+
     // ナビゲーション有効/無効切り替え
     this.shortcutManager.register(
       { key: 'Escape', action: 'toggle', description: 'Toggle navigation' },
@@ -177,6 +192,32 @@ export class Application {
   private handleDOMChange(): void {
     console.log('DOM changed, refreshing navigation...');
     this.navigationController.refresh();
+  }
+
+  /**
+   * 前のページへ移動
+   */
+  private navigateToPreviousPage(): void {
+    const prevLink = document.querySelector<HTMLAnchorElement>('#pnprev');
+    if (prevLink) {
+      console.log('Navigating to previous page');
+      prevLink.click();
+    } else {
+      console.log('No previous page link found');
+    }
+  }
+
+  /**
+   * 次のページへ移動
+   */
+  private navigateToNextPage(): void {
+    const nextLink = document.querySelector<HTMLAnchorElement>('#pnnext');
+    if (nextLink) {
+      console.log('Navigating to next page');
+      nextLink.click();
+    } else {
+      console.log('No next page link found');
+    }
   }
 
   /**
