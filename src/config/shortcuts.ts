@@ -1,8 +1,8 @@
-import type { KeyboardShortcut, ShortcutAction } from '@/types/index.js';
+import type { ShortcutAction } from '@/types/index.js';
 
 export const SHORTCUT_KEYS = {
   MOVE_NEXT: ['j', 'ArrowDown'],
-  MOVE_PREVIOUS: ['k', 'ArrowUp'], 
+  MOVE_PREVIOUS: ['k', 'ArrowUp'],
   SELECT_CURRENT: ['Enter'],
   NAVIGATE_NEXT: ['l'],
   NAVIGATE_PREVIOUS: ['h'],
@@ -44,10 +44,9 @@ export const SHORTCUTS_CONFIG: ShortcutConfig = {
 };
 
 // ヘルプ表示用のショートカット一覧
-export const HELP_SHORTCUTS = Object.entries(SHORTCUTS_CONFIG).map(
-  ([action, config]) => ({
-    keys: config.keys.join(', '),
-    description: config.description,
-    action: action as ShortcutAction,
-  })
-);
+export const HELP_SHORTCUTS = Object.entries(SHORTCUTS_CONFIG).map(([action, config]) => ({
+  keys: config.keys.join(', '),
+  description: config.description,
+  action: action as ShortcutAction,
+}));
+
