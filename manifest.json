@@ -1,14 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Google Search Shortcuts",
-  "version": "1.0.0",
-  "description": "Keyboard shortcuts for Google search results navigation",
+  "name": "Search Navigation Shortcuts",
+  "version": "1.1.0",
+  "description": "Keyboard shortcuts for Google and Bing search results navigation",
   "host_permissions": [
-    "https://www.google.com/*"
+    "https://www.google.com/*",
+    "https://www.google.co.jp/*",
+    "https://www.bing.com/*"
   ],
   "content_scripts": [
     {
-      "matches": ["https://www.google.com/search*"],
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.co.jp/search*",
+        "https://www.bing.com/search*"
+      ],
       "js": ["content-script.js"],
       "run_at": "document_end"
     }
