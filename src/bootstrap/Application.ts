@@ -4,6 +4,7 @@ import { SiteAdapter } from '../adapters/base/site-adapter';
 import { SiteDetector } from '../infrastructure/detection/SiteDetector';
 import { HelpOverlay } from '../presentation/overlays/HelpOverlay';
 import { GoogleSearchAdapter } from '../adapters/search-engines/google/GoogleSearchAdapter';
+import { BingSearchAdapter } from '../adapters/search-engines/bing/BingSearchAdapter';
 
 /**
  * アプリケーションのメインクラス
@@ -36,17 +37,15 @@ export class Application {
   async initialize(): Promise<void> {
     if (this.initialized) return;
 
-    console.log('Initializing navigation application...');
-
-    // 検索結果が利用可能になるまで待つ
-    await this.waitForSearchResults();
-
     // 現在のページに適したアダプターを検出
     const adapter = this.siteDetector.detectAdapter();
     if (!adapter) {
       console.log('No suitable adapter found for this page');
       return;
     }
+
+    // アダプター固有の待機処理
+    await adapter.waitForResults();
 
     this.currentAdapter = adapter;
     await adapter.initialize();
@@ -55,7 +54,7 @@ export class Application {
     const searchResults = adapter.extractSearchResults();
     if (searchResults) {
       this.navigationController.setCollection(searchResults);
-      
+
       // 初期表示で最初の検索結果を自動的にfocus
       if (searchResults.items.length > 0) {
         console.log('Auto-focusing first search result on page load');
@@ -97,8 +96,11 @@ export class Application {
     // Google検索アダプター
     this.siteDetector.registerAdapter(new GoogleSearchAdapter());
 
+    // Bing検索アダプター
+    this.siteDetector.registerAdapter(new BingSearchAdapter());
+
     // 今後ここに他のアダプターを追加
-    // this.siteDetector.registerAdapter(new BingSearchAdapter());
+    // this.siteDetector.registerAdapter(new DuckDuckGoSearchAdapter());
     // this.siteDetector.registerAdapter(new GenericPaginationAdapter());
   }
 
@@ -179,9 +181,9 @@ export class Application {
         const state = this.navigationController.getState();
         if (state.enabled) {
           this.navigationController.disable();
-        } else {
-          this.navigationController.enable();
+          return;
         }
+        this.navigationController.enable();
       }
     );
   }
@@ -218,40 +220,6 @@ export class Application {
     } else {
       console.log('No next page link found');
     }
-  }
-
-  /**
-   * 検索結果が利用可能になるまで待つ
-   */
-  private async waitForSearchResults(): Promise<void> {
-    const maxWaitTime = 5000; // 最大5秒待つ
-    const checkInterval = 100; // 100msごとにチェック
-    const startTime = Date.now();
-
-    return new Promise((resolve) => {
-      const checkForResults = () => {
-        // Google検索結果が存在するかチェック
-        const searchResults = document.querySelector('.tF2Cxc:has(a[jsname="UWckNb"])');
-        
-        if (searchResults) {
-          console.log('Search results found, proceeding with initialization');
-          resolve();
-          return;
-        }
-
-        // タイムアウトチェック
-        if (Date.now() - startTime > maxWaitTime) {
-          console.log('Timeout waiting for search results, proceeding anyway');
-          resolve();
-          return;
-        }
-
-        // 再チェック
-        setTimeout(checkForResults, checkInterval);
-      };
-
-      checkForResults();
-    });
   }
 }
 

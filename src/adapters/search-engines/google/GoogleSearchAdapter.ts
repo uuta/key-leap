@@ -34,6 +34,37 @@ export class GoogleSearchAdapter implements SiteAdapter {
     console.log('GoogleSearchAdapter initialized');
   }
 
+  async waitForResults(): Promise<void> {
+    const maxWaitTime = 5000;
+    const checkInterval = 100;
+    const startTime = Date.now();
+
+    return new Promise((resolve) => {
+      const checkForResults = () => {
+        // Google検索結果が存在するかチェック
+        const searchResults = document.querySelector('.tF2Cxc:has(a[jsname="UWckNb"])');
+        
+        if (searchResults) {
+          console.log('Google search results found');
+          resolve();
+          return;
+        }
+
+        // タイムアウトチェック
+        if (Date.now() - startTime > maxWaitTime) {
+          console.log('Timeout waiting for Google search results');
+          resolve();
+          return;
+        }
+
+        // 再チェック
+        setTimeout(checkForResults, checkInterval);
+      };
+
+      checkForResults();
+    });
+  }
+
   extractSearchResults(): NavigableCollection | null {
     return new GoogleSearchResultCollection(this.config);
   }

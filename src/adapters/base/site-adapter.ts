@@ -18,6 +18,11 @@ export type SiteAdapter = {
   initialize(): Promise<void>;
 
   /**
+   * 検索結果が利用可能になるまで待つ
+   */
+  waitForResults(): Promise<void>;
+
+  /**
    * 検索結果を取得
    */
   extractSearchResults(): NavigableCollection | null;
