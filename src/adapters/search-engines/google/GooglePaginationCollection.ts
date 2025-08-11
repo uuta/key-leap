@@ -40,12 +40,37 @@ class GooglePaginationItem implements Navigable {
   highlight(active: boolean): void {
     if (active) {
       this.element.classList.add(this.config.highlightClass!);
-      this.element.style.outline = '2px solid #4285f4';
-      this.element.style.outlineOffset = '2px';
-    } else {
-      this.element.classList.remove(this.config.highlightClass!);
-      this.element.style.outline = '';
-      this.element.style.outlineOffset = '';
+      this.element.style.position = 'relative';
+      this.element.style.backgroundColor = 'rgba(67, 211, 144, 0.3)';
+
+      // Create actual overlay element with left border indicator
+      let overlay = this.element.querySelector('.gss-overlay') as HTMLElement;
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'gss-overlay';
+        overlay.style.cssText = `
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: rgba(67, 211, 144, 0.1);
+          border-left: 4px solid #43d390;
+          pointer-events: none;
+          z-index: -1;
+        `;
+        this.element.appendChild(overlay);
+      }
+      return;
+    }
+    this.element.classList.remove(this.config.highlightClass!);
+    this.element.style.position = '';
+    this.element.style.backgroundColor = '';
+
+    // Remove overlay element
+    const overlay = this.element.querySelector('.gss-overlay');
+    if (overlay) {
+      overlay.remove();
     }
   }
 
