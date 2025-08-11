@@ -48,7 +48,6 @@ export class HelpOverlay {
   }
 
   private createOverlay(shortcuts: ShortcutDefinition[]): void {
-    console.info('Creating help overlay with shortcuts:', shortcuts);
     this.container = document.createElement('div');
     this.container.id = 'nav-help-overlay';
     this.container.style.cssText = `
