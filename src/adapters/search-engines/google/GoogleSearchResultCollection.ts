@@ -44,16 +44,16 @@ class GoogleSearchResult implements Navigable {
   }
 
   highlight(active: boolean): void {
+    const backgroundColor = 'rgb(72, 219, 175, 0.3)';
     if (active) {
       this.element.classList.add(this.config.highlightClass!);
       this.element.style.position = 'relative';
       this.element.style.borderRadius = '4px';
-      this.element.style.backgroundColor = 'rgba(67, 211, 144, 0.3)';
 
       // Create actual overlay element with left border indicator
-      let overlay = this.element.querySelector('.gss-overlay') as HTMLElement;
-      if (!overlay) {
-        overlay = document.createElement('div');
+      const gssOverlay = this.element.querySelector('.gss-overlay') as HTMLElement;
+      if (!gssOverlay) {
+        const overlay = document.createElement('div');
         overlay.className = 'gss-overlay';
         overlay.style.cssText = `
           position: absolute;
@@ -61,24 +61,26 @@ class GoogleSearchResult implements Navigable {
           left: 0;
           right: 0;
           bottom: 0;
-          background-color: rgba(67, 211, 144, 0.1);
-          border-left: 4px solid #43d390;
+          background-color: ${backgroundColor};
+          margin-left: -20px;
+          border-left: 6px solid #48dbaf;
           pointer-events: none;
-          z-index: -1;
+          z-index: 1;
+          border-radius: 4px;
         `;
         this.element.appendChild(overlay);
       }
-    } else {
-      this.element.classList.remove(this.config.highlightClass!);
-      this.element.style.position = '';
-      this.element.style.borderRadius = '';
-      this.element.style.backgroundColor = '';
+      return;
+    }
+    this.element.classList.remove(this.config.highlightClass!);
+    this.element.style.position = '';
+    this.element.style.borderRadius = '';
+    this.element.style.backgroundColor = '';
 
-      // Remove overlay element
-      const overlay = this.element.querySelector('.gss-overlay');
-      if (overlay) {
-        overlay.remove();
-      }
+    // Remove overlay element
+    const overlay = this.element.querySelector('.gss-overlay');
+    if (overlay) {
+      overlay.remove();
     }
   }
 

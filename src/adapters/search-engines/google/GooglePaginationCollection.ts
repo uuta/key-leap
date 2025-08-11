@@ -41,7 +41,7 @@ class GooglePaginationItem implements Navigable {
     if (active) {
       this.element.classList.add(this.config.highlightClass!);
       this.element.style.position = 'relative';
-      this.element.style.backgroundColor = 'rgba(67, 211, 144, 0.3)';
+
 
       // Create actual overlay element with left border indicator
       let overlay = this.element.querySelector('.gss-overlay') as HTMLElement;
@@ -54,10 +54,10 @@ class GooglePaginationItem implements Navigable {
           left: 0;
           right: 0;
           bottom: 0;
-          background-color: rgba(67, 211, 144, 0.1);
+          background-color: rgba(67, 211, 144, 0.3);
           border-left: 4px solid #43d390;
           pointer-events: none;
-          z-index: -1;
+          z-index: 1;
         `;
         this.element.appendChild(overlay);
       }

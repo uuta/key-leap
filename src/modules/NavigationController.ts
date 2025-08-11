@@ -4,7 +4,7 @@ import {
   getSearchResultLink,
 } from '@/utils/searchResults.js';
 import { scrollElementIntoView } from '@/utils/selectors.js';
-import type { SearchResult, ExtensionState, NavigationDirection } from '@/types/index.js';
+import type { SearchResult, ExtensionState } from '@/types/index.js';
 
 /**
  * 検索結果間のナビゲーションを制御するクラス
