@@ -38,6 +38,9 @@ export class Application {
 
     console.log('Initializing navigation application...');
 
+    // 検索結果が利用可能になるまで待つ
+    await this.waitForSearchResults();
+
     // 現在のページに適したアダプターを検出
     const adapter = this.siteDetector.detectAdapter();
     if (!adapter) {
@@ -52,6 +55,12 @@ export class Application {
     const searchResults = adapter.extractSearchResults();
     if (searchResults) {
       this.navigationController.setCollection(searchResults);
+      
+      // 初期表示で最初の検索結果を自動的にfocus
+      if (searchResults.items.length > 0) {
+        console.log('Auto-focusing first search result on page load');
+        this.navigationController.first();
+      }
     }
 
     // DOM変更を監視
@@ -168,6 +177,40 @@ export class Application {
   private handleDOMChange(): void {
     console.log('DOM changed, refreshing navigation...');
     this.navigationController.refresh();
+  }
+
+  /**
+   * 検索結果が利用可能になるまで待つ
+   */
+  private async waitForSearchResults(): Promise<void> {
+    const maxWaitTime = 5000; // 最大5秒待つ
+    const checkInterval = 100; // 100msごとにチェック
+    const startTime = Date.now();
+
+    return new Promise((resolve) => {
+      const checkForResults = () => {
+        // Google検索結果が存在するかチェック
+        const searchResults = document.querySelector('.tF2Cxc:has(a[jsname="UWckNb"])');
+        
+        if (searchResults) {
+          console.log('Search results found, proceeding with initialization');
+          resolve();
+          return;
+        }
+
+        // タイムアウトチェック
+        if (Date.now() - startTime > maxWaitTime) {
+          console.log('Timeout waiting for search results, proceeding anyway');
+          resolve();
+          return;
+        }
+
+        // 再チェック
+        setTimeout(checkForResults, checkInterval);
+      };
+
+      checkForResults();
+    });
   }
 }
 

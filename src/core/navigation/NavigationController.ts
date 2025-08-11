@@ -1,5 +1,5 @@
 import { Navigable, NavigableCollection } from './types/navigable';
-import { NavigationStrategy, NavigationContext } from './types/navigation-strategy';
+import { NavigationStrategy } from './types/navigation-strategy';
 import { SequentialStrategy } from './strategies/SequentialStrategy';
 
 export type NavigationState = {
