@@ -24,7 +24,9 @@ export class GoogleSearchAdapter implements SiteAdapter {
   canHandle(url: string, document: Document): boolean {
     // Google検索結果ページかチェック
     const isGoogleDomain = /^https?:\/\/(www\.)?google\.[a-z.]+\/search/.test(url);
-    const hasSearchResults = document.querySelector(GOOGLE_SELECTORS.searchResults) !== null;
+    const hasSearchResults =
+      document.querySelector(GOOGLE_SELECTORS.searchResults) !== null ||
+      document.querySelector(GOOGLE_SELECTORS.searchResultsAlternative) !== null;
 
     return isGoogleDomain && hasSearchResults;
   }
@@ -41,8 +43,9 @@ export class GoogleSearchAdapter implements SiteAdapter {
 
     return new Promise((resolve) => {
       const checkForResults = () => {
-        // Google検索結果が存在するかチェック
-        const searchResults = document.querySelector('.tF2Cxc:has(a[jsname="UWckNb"])');
+        // Google検索結果が存在するかチェック（統一セレクタを使用）
+        const selector = `${GOOGLE_SELECTORS.searchResults}, ${GOOGLE_SELECTORS.searchResultsAlternative}`;
+        const searchResults = document.querySelector(selector);
         
         if (searchResults) {
           console.log('Google search results found');

@@ -137,7 +137,9 @@ export class GoogleSearchResultCollection implements NavigableCollection {
     const stockResults = this.extractStockResults();
 
     // 結合して順番を保持
-    this.items = [...stockResults, ...results];
+    // NOTE: カルーセル類を先頭に置くと、初期フォーカス時や `j` ナビゲーション時に
+    // 「Short videos」へスクロールしてしまうケースがあるため、オーガニック結果を優先。
+    this.items = [...results, ...stockResults];
   }
 
   private extractRegularResults(): Navigable[] {

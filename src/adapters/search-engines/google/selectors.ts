@@ -1,15 +1,30 @@
 /**
  * Google検索結果ページのセレクター定義
  */
+// GoogleのDOMは頻繁に変化するため、セレクタは保守性を意識して
+// できるだけロバストに定義する。
+// - オーガニック検索結果は `.tF2Cxc` / `.Ww4FFb` / `.g` のいずれかの
+//   コンテナに `a[jsname="UWckNb"]` を含むことが多い。
+// - 横スクロールのカルーセル（例: Short videos）は `g-scrolling-carousel`
+//   を含むため、検索結果抽出から除外する。
+const LINK = 'a[jsname="UWckNb"]';
+const EXCLUDE_CAROUSEL = ':not(:has(g-scrolling-carousel))';
+
 export const GOOGLE_SELECTORS = {
-  // 検索結果
-  searchResults: '.Ww4FFb:has(a[jsname="UWckNb"])',
-  searchResultsAlternative: '.g:has(a[jsname="UWckNb"])',
-  searchResultLink: 'a[jsname="UWckNb"]',
+  // 検索結果（候補をカンマで結合し、カルーセルを除外）
+  searchResults: [
+    `.tF2Cxc:has(${LINK})${EXCLUDE_CAROUSEL}`,
+    `.Ww4FFb:has(${LINK})${EXCLUDE_CAROUSEL}`,
+  ].join(', '),
+  // フォールバック（古い/別レイアウト）
+  searchResultsAlternative: `.g:has(${LINK})${EXCLUDE_CAROUSEL}`,
+  searchResultLink: LINK,
 
   // 株価情報
-  stockTicker: 'g-scrolling-carousel[jscontroller][jsdata][jsaction]',
-  stockTickerItem: 'a[data-ved]',
+  // Short videos 等のカルーセルと衝突しないように Google Finance 関連のリンクが
+  // 含まれるカルーセルのみに限定する。
+  stockTicker: 'g-scrolling-carousel:has(a[href*="/finance"])',
+  stockTickerItem: 'a[href*="/finance"]',
 
   // ページネーション
   pagination: '#botstuff',
