@@ -1,5 +1,5 @@
-import { Navigable } from '../types/navigable';
-import { NavigationStrategy } from '../types/navigation-strategy';
+import { Navigable } from '@/core/navigation/types/navigable';
+import { NavigationStrategy } from '@/core/navigation/types/navigation-strategy';
 
 /**
  * 順次ナビゲーション戦略

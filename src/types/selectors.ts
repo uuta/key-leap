@@ -1,33 +1,23 @@
-import type { Selectors } from './index.js';
+import type { Selectors } from '@/types/index.js';
 
 // Google検索結果のDOM構造に対応するセレクタ
 // 複数の候補を用意してフォールバック対応
 export const GOOGLE_SELECTORS: Selectors = {
   // 検索結果のメインコンテナ（複数の候補セレクタ）
   searchResults: [
-    '.MjjYud',                                     // 検索結果全体のコンテナ（最新）
-    '.wHYlTd.Ww4FFb',                             // 検索結果の別パターン
-    '.g:not(.kp-wholepage):not(.kp-header)',      // 通常の検索結果（旧）
-    '[data-async-context] .g',                     // 非同期コンテキスト内の検索結果
-    '.tF2opi',                                     // 新しいレイアウト
-    '[data-sokoban-container] .g',                 // コンテナ内の検索結果
+    '.MjjYud', // 検索結果全体のコンテナ（最新）
+    '.wHYlTd.Ww4FFb', // 検索結果の別パターン
+    '.g:not(.kp-wholepage):not(.kp-header)', // 通常の検索結果（旧）
+    '[data-async-context] .g', // 非同期コンテキスト内の検索結果
+    '.tF2opi', // 新しいレイアウト
+    '[data-sokoban-container] .g', // コンテナ内の検索結果
   ],
 
   // 検索結果のタイトル要素
-  resultTitle: [
-    'h3',
-    '.LC20lb', 
-    '.DKV0Md',
-    'a h3',
-  ],
+  resultTitle: ['h3', '.LC20lb', '.DKV0Md', 'a h3'],
 
   // 検索結果のリンク要素
-  resultLink: [
-    'a[href]:not([role])',
-    '.yuRUbf a',
-    '.kCrYT a',
-    'h3 > a',
-  ],
+  resultLink: ['a[href]:not([role])', '.yuRUbf a', '.kCrYT a', 'h3 > a'],
 
   // 次のページへのリンク
   paginationNext: [
@@ -37,10 +27,10 @@ export const GOOGLE_SELECTORS: Selectors = {
     'a[aria-label*="Page"]',
   ],
 
-  // 前のページへのリンク  
+  // 前のページへのリンク
   paginationPrev: [
     'a[aria-label*="前"]',
-    'a#pnprev', 
+    'a#pnprev',
     '.AaVjTc a[aria-label*="Previous"]',
     'a[aria-label*="Page"]',
   ],
@@ -50,3 +40,4 @@ export const GOOGLE_SELECTORS: Selectors = {
 };
 
 export type SelectorType = keyof Selectors;
+

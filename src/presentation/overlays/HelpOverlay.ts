@@ -1,4 +1,4 @@
-import { ShortcutDefinition } from '../../core/shortcuts/ShortcutManager';
+import { ShortcutDefinition } from '@/core/shortcuts/ShortcutManager';
 
 /**
  * ヘルプオーバーレイ

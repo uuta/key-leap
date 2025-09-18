@@ -1,9 +1,9 @@
-import { DOMObserver } from './modules/DOMObserver.js';
-import { KeyboardHandler } from './modules/KeyboardHandler.js';
-import { NavigationController, ResultHighlighter } from './modules/NavigationController.js';
-import { PaginationController } from './modules/PaginationController.js';
-import { HelpOverlay } from './modules/HelpOverlay.js';
-import type { ShortcutAction } from './types/index.js';
+import { DOMObserver } from '@/modules/DOMObserver.js';
+import { KeyboardHandler } from '@/modules/KeyboardHandler.js';
+import { NavigationController, ResultHighlighter } from '@/modules/NavigationController.js';
+import { PaginationController } from '@/modules/PaginationController.js';
+import { HelpOverlay } from '@/modules/HelpOverlay.js';
+import type { ShortcutAction } from '@/types/index.js';
 
 const INIT_TIME = 100;
 /**

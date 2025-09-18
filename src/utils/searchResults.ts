@@ -1,4 +1,4 @@
-import { findGoogleElements, findElementBySelectors } from './selectors.js';
+import { findGoogleElements, findElementBySelectors } from '@/utils/selectors.js';
 import type { SearchResult } from '@/types/index.js';
 import { GOOGLE_SELECTORS } from '@/types/selectors.js';
 
@@ -88,12 +88,16 @@ export function isValidSearchResult(element: HTMLElement): boolean {
  * 現在表示されている有効な検索結果のみをフィルタリング
  */
 export function getValidSearchResults(results: SearchResult[]): SearchResult[] {
-  return results.filter(result => isValidSearchResult(result.element));
+  return results.filter((result) => isValidSearchResult(result.element));
 }
 
 /**
  * 検索結果のリンクを取得（クリック用）
  */
 export function getSearchResultLink(result: SearchResult): HTMLAnchorElement | null {
-  return findElementBySelectors(GOOGLE_SELECTORS.resultLink, result.element) as HTMLAnchorElement | null;
+  return findElementBySelectors(
+    GOOGLE_SELECTORS.resultLink,
+    result.element
+  ) as HTMLAnchorElement | null;
 }
+

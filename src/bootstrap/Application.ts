@@ -1,10 +1,10 @@
-import { NavigationController } from '../core/navigation/NavigationController';
-import { ShortcutManager } from '../core/shortcuts/ShortcutManager';
-import { SiteAdapter } from '../adapters/base/site-adapter';
-import { SiteDetector } from '../infrastructure/detection/SiteDetector';
-import { HelpOverlay } from '../presentation/overlays/HelpOverlay';
-import { GoogleSearchAdapter } from '../adapters/search-engines/google/GoogleSearchAdapter';
-import { BingSearchAdapter } from '../adapters/search-engines/bing/BingSearchAdapter';
+import { NavigationController } from '@/core/navigation/NavigationController';
+import { ShortcutManager } from '@/core/shortcuts/ShortcutManager';
+import { SiteAdapter } from '@/adapters/base/site-adapter';
+import { SiteDetector } from '@/infrastructure/detection/SiteDetector';
+import { HelpOverlay } from '@/presentation/overlays/HelpOverlay';
+import { GoogleSearchAdapter } from '@/adapters/search-engines/google/GoogleSearchAdapter';
+import { BingSearchAdapter } from '@/adapters/search-engines/bing/BingSearchAdapter';
 
 /**
  * アプリケーションのメインクラス
