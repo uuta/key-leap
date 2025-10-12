@@ -1,6 +1,6 @@
 {
-  "name": "google-search-shortcuts",
-  "version": "1.0.0",
+  "name": "key-leap",
+  "version": "0.1",
   "description": "Chrome extension for Google search keyboard shortcuts",
   "main": "dist/content-script.js",
   "scripts": {

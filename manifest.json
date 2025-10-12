@@ -1,27 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "Search Navigation Shortcuts",
-  "version": "1.1.0",
-  "description": "Keyboard shortcuts for Google and Bing search results navigation",
+  "name": "KeyLeap",
+  "version": "0.1",
+  "description": "Keyboard shortcuts for Google search results navigation",
   "host_permissions": [
     "https://www.google.com/*",
-    "https://www.google.co.jp/*",
-    "https://www.bing.com/*"
+    "https://www.google.co.jp/*"
   ],
   "content_scripts": [
     {
       "matches": [
         "https://www.google.com/search*",
-        "https://www.google.co.jp/search*",
-        "https://www.bing.com/search*"
+        "https://www.google.co.jp/search*"
       ],
       "js": ["content-script.js"],
       "run_at": "document_end"
     }
   ],
   "icons": {
-    "16": "icons/icon16.svg",
-    "48": "icons/icon48.svg", 
-    "128": "icons/icon128.svg"
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   }
 }
+
