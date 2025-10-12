@@ -3,10 +3,6 @@
   "name": "KeyLeap",
   "version": "0.1",
   "description": "Keyboard shortcuts for Google search results navigation",
-  "host_permissions": [
-    "https://www.google.com/*",
-    "https://www.google.co.jp/*"
-  ],
   "content_scripts": [
     {
       "matches": [
@@ -23,4 +19,3 @@
     "128": "icons/icon128.png"
   }
 }
-
